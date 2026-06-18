@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router'
+export const Route = createFileRoute('/cookies')({ component: Page })
+function Page() { return <main className="min-h-screen bg-[#f8fbff] px-4 py-24"><article className="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-xl"><a href="/" className="text-sm font-bold text-blue-600">Recoveries.io</a><h1 className="mt-6 text-4xl font-black">Cookie Policy</h1><p className="mt-6 leading-8 text-slate-600">Recoveries.io uses essential cookies for security and session management, plus consent-based analytics pixels for measurement. You can clear cookies through your browser settings. Admin session cookies are HTTP-only, secure in production, and expire automatically.</p></article></main> }

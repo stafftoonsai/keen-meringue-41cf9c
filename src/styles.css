@@ -1,0 +1,46 @@
+@import "tailwindcss" source("../");
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply m-0;
+  font-family: ui-sans-serif, "Aptos", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #00e5ff;
+  color: #0f172a;
+}
+
+@keyframes typing {
+  0%,
+  12% {
+    max-width: 0;
+  }
+
+  48%,
+  72% {
+    max-width: 64ch;
+  }
+
+  100% {
+    max-width: 0;
+  }
+}

@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router'
+export const Route = createFileRoute('/privacy')({ component: Page })
+function Page() { return <Legal title="Privacy Policy" body="Recoveries.io collects assessment details, contact information, platform issue context, analytics events, and security logs to review recovery eligibility, respond to inquiries, protect the service, and improve conversion flows. We do not ask for account passwords. Access to lead data is restricted to authorized administrators through protected server-side routes. Contact privacy@recoveries.io for data requests." /> }
+function Legal({ title, body }: { title: string; body: string }) { return <main className="min-h-screen bg-[#f8fbff] px-4 py-24 text-slate-950"><article className="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-xl"><a href="/" className="text-sm font-bold text-blue-600">Recoveries.io</a><h1 className="mt-6 text-4xl font-black">{title}</h1><p className="mt-6 leading-8 text-slate-600">{body}</p></article></main> }
+

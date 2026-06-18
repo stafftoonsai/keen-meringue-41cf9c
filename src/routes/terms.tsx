@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router'
+export const Route = createFileRoute('/terms')({ component: Page })
+function Page() { return <main className="min-h-screen bg-[#f8fbff] px-4 py-24"><article className="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-xl"><a href="/" className="text-sm font-bold text-blue-600">Recoveries.io</a><h1 className="mt-6 text-4xl font-black">Terms of Service</h1><p className="mt-6 leading-8 text-slate-600">Recoveries.io provides assessment, documentation, security, and recovery guidance services. Outcomes depend on platform policies, evidence quality, account status, and third-party review processes. Clients must provide accurate information and must not request unlawful access to accounts they do not own or represent.</p></article></main> }
+
