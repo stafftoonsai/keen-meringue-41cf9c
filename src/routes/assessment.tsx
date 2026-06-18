@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, BadgeCheck, LockKeyhole, Shield } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export const Route = createFileRoute('/assessment')({ component: AssessmentPage })
 
@@ -38,6 +38,14 @@ function AssessmentPage() {
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
   const current = steps[step]
   const progress = Math.round(((step + 1) / steps.length) * 100)
+
+  useEffect(() => {
+    const platform = new URLSearchParams(window.location.search).get('platform')
+    if (platform && platforms.includes(platform)) {
+      setData((currentData) => ({ ...currentData, platform }))
+      setStep(1)
+    }
+  }, [])
 
   async function submit() {
     setStatus('saving')

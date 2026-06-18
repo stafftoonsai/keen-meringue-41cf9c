@@ -9,9 +9,13 @@ import {
   Fingerprint,
   LockKeyhole,
   MessageSquareText,
+  Newspaper,
+  Quote,
   Radar,
+  Send,
   Shield,
   Sparkles,
+  Star,
   TrendingUp,
   UserCheck,
 } from 'lucide-react'
@@ -60,14 +64,39 @@ const services = [
   },
 ]
 
-const creators = [
-  { name: 'Maya R.', field: 'Beauty creator', stat: '842K audience restored', tone: '#f97316' },
-  { name: 'Dante V.', field: 'Fitness founder', stat: '6 assets secured', tone: '#0ea5e9' },
-  { name: 'Leah C.', field: 'Creator economy CEO', stat: '37 hours to action plan', tone: '#22c55e' },
-  { name: 'Omar N.', field: 'Music publisher', stat: '2 channels recovered', tone: '#a855f7' },
+const pressChannels = [
+  ['TechCrunch', 'Startup and platform business coverage'],
+  ['Social Media Today', 'Creator and social platform reporting'],
+  ['The Verge', 'Technology and account security news'],
+  ['Mashable', 'Consumer social media coverage'],
+  ['Adweek', 'Brand, agency, and creator economy news'],
+  ['Wired', 'Security and internet culture reporting'],
 ]
-
-const editorials = ['TECH', 'MARKETING', 'CREATOR ECONOMY', 'BUSINESS', 'SECURITY', 'STARTUPS']
+const trustSignals = ['Evidence-led recovery', 'Privacy-first intake', 'Platform policy review', 'Founder-grade urgency']
+const avatarSignals = ['R', 'IO', 'AI', '24']
+const testimonials = [
+  {
+    quote: 'Recoveries.io gave our creator team a calm, exact plan after two weeks of dead ends. The intake felt private and the next steps were easy to follow.',
+    name: 'Mara V.',
+    role: 'Talent manager, Los Angeles',
+    platform: 'Instagram lockout',
+    metric: '1.8M audience protected',
+  },
+  {
+    quote: 'The strongest part was how quickly they organized the evidence. We stopped guessing, tightened security, and knew what to submit.',
+    name: 'Elliot Ramos',
+    role: 'Agency operator, Miami',
+    platform: 'Meta Business case',
+    metric: '4 assets reviewed',
+  },
+  {
+    quote: 'Glocky made the first triage simple, then the specialist review gave us a professional recovery path without asking for passwords.',
+    name: 'Nadia K.',
+    role: 'Founder, ecommerce brand',
+    platform: 'TikTok suspension',
+    metric: 'Same-day plan',
+  },
+]
 
 function Home() {
   const [cookieOk, setCookieOk] = useState(false)
@@ -86,6 +115,7 @@ function Home() {
       <TrustedBy />
       <FeaturedIn />
       <Process />
+      <Testimonials />
       <SecurityTrust />
       <FAQPreview />
       <Footer />
@@ -194,11 +224,16 @@ function Hero() {
             </div>
           </motion.div>
         </motion.div>
-        <motion.div style={{ rotateX, rotateY, transformPerspective: 1100 }} className="relative min-h-[560px] [transform-style:preserve-3d]">
-          <FloatingPanel className="left-0 top-8 w-64" delay={0} icon={<Shield />} title="Risk Scan" value="Protected intake" />
-          <FloatingPanel className="right-0 top-24 w-72" delay={0.16} icon={<TrendingUp />} title="Creator Revenue" value="$184k/mo at stake" />
-          <FloatingPanel className="bottom-12 left-10 w-72" delay={0.32} icon={<UserCheck />} title="Specialist Review" value="Qualified in progress" />
-          <div className="absolute left-1/2 top-1/2 w-[min(88vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-white/12 bg-[#101827] p-4 shadow-[0_56px_120px_rgba(15,23,42,.34)]">
+        <motion.div style={{ rotateX, rotateY, transformPerspective: 1100 }} className="relative min-h-[430px] sm:min-h-[560px] [transform-style:preserve-3d]">
+          <img
+            src="/recoveries-command-visual.svg"
+            alt="Recoveries.io secure command visual"
+            className="absolute left-1/2 top-1/2 h-[390px] w-[min(92vw,44rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] object-cover opacity-75 shadow-[0_50px_120px_rgba(15,23,42,.18)] sm:h-[520px]"
+          />
+          <FloatingPanel className="left-0 top-8 hidden w-64 sm:block" delay={0} icon={<Shield />} title="Risk Scan" value="Protected intake" />
+          <FloatingPanel className="right-0 top-24 hidden w-72 sm:block" delay={0.16} icon={<TrendingUp />} title="Creator Revenue" value="$184k/mo at stake" />
+          <FloatingPanel className="bottom-12 left-10 hidden w-72 sm:block" delay={0.32} icon={<UserCheck />} title="Specialist Review" value="Qualified in progress" />
+          <div className="absolute left-1/2 top-1/2 w-[min(88vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-[1.5rem] border border-white/12 bg-[#101827] p-3 shadow-[0_56px_120px_rgba(15,23,42,.34)] sm:rounded-[2rem] sm:p-4">
             <div className="rounded-[1.45rem] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03))] p-5 text-white">
               <div className="flex items-center justify-between">
                 <div>
@@ -258,21 +293,26 @@ function Services() {
     <Section id="services" eyebrow="Services" title="A cleaner recovery suite for every major platform." copy="A compact bento layout replaces endless vertical cards with clear recovery paths, brand signals, and focused next steps.">
       <div className="grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-2 lg:grid-cols-4">
         {services.map((service) => (
-          <motion.article
+          <motion.a
             key={service.name}
+            href={`/assessment?platform=${encodeURIComponent(service.name)}`}
+            onClick={() => window.dispatchEvent(new CustomEvent('analytics:event', { detail: { name: 'service_click', label: service.name } }))}
             whileHover={{ y: -8, rotateX: 2, rotateY: -2 }}
-            className={`group relative overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.72))] p-px shadow-xl shadow-slate-950/6 ${service.span}`}
+            className={`group relative block overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.72))] p-px shadow-[0_26px_70px_rgba(15,23,42,.10),inset_0_1px_0_rgba(255,255,255,.9)] transition focus:outline-none focus:ring-4 focus:ring-cyan-200 ${service.span}`}
           >
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(11,184,199,.85),rgba(16,24,39,.12),rgba(34,197,94,.45))] opacity-70 transition group-hover:opacity-100" />
             <div className="relative h-full rounded-[1.35rem] border border-white/80 bg-white/78 p-6 backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <PlatformLogo name={service.name} />
-                <ArrowRight className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#101827]" />
+                <span className="grid size-10 place-items-center rounded-full bg-[#101827] text-white shadow-lg shadow-slate-950/15 transition group-hover:translate-x-1">
+                  <ArrowRight size={18} />
+                </span>
               </div>
               <h3 className="mt-8 text-2xl font-black">{service.name}</h3>
               <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">{service.description}</p>
+              <p className="mt-7 text-sm font-black text-[#0f766e]">Start {service.name} recovery assessment</p>
             </div>
-          </motion.article>
+          </motion.a>
         ))}
       </div>
     </Section>
@@ -280,15 +320,43 @@ function Services() {
 }
 
 function Glocky() {
-  const typed = 'I can qualify the account issue, identify recovery risks, and prepare a secure case plan.'
+  const [messages, setMessages] = useState([
+    { role: 'assistant', text: 'I am Glocky, the live Recoveries.io LLM assistant. Tell me which account is locked and what changed before access was lost.' },
+  ])
+  const [prompt, setPrompt] = useState('')
+  const [status, setStatus] = useState<'idle' | 'thinking' | 'error'>('idle')
+
+  async function askGlocky() {
+    const cleanPrompt = prompt.trim()
+    if (!cleanPrompt || status === 'thinking') return
+    const nextMessages = [...messages, { role: 'user', text: cleanPrompt }]
+    setMessages(nextMessages)
+    setPrompt('')
+    setStatus('thinking')
+    try {
+      const res = await fetch('/api/glocky', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: nextMessages.slice(-8) }),
+      })
+      if (!res.ok) throw new Error('chat failed')
+      const body = await res.json()
+      setMessages([...nextMessages, { role: 'assistant', text: body.reply }])
+      setStatus('idle')
+    } catch {
+      setMessages([...nextMessages, { role: 'assistant', text: 'I could not reach the live model right now. Start the assessment and a recovery specialist can review the case details securely.' }])
+      setStatus('error')
+    }
+  }
+
   return (
     <section id="glocky" className="px-4 py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2rem] border border-white/80 bg-[#101827] p-5 text-white shadow-2xl shadow-slate-950/20 md:p-10 lg:grid-cols-[.9fr_1.1fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2rem] border border-white/80 bg-[#101827] p-5 text-white shadow-[0_50px_130px_rgba(15,23,42,.28),inset_0_1px_0_rgba(255,255,255,.16)] md:p-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
-          <p className="font-bold uppercase tracking-[.24em] text-cyan-200">AI assistant</p>
+          <p className="font-bold uppercase tracking-[.24em] text-cyan-200">Live LLM assistant</p>
           <h2 className="mt-4 text-4xl font-black tracking-tight md:text-6xl">Glocky AI Recovery Assistant</h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Glocky turns messy account emergencies into structured qualification, instant guidance, and a specialist-ready recovery plan.
+            Glocky is a working model-backed chatbot that turns messy account emergencies into structured qualification, instant guidance, and a specialist-ready recovery plan.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
@@ -304,7 +372,7 @@ function Glocky() {
             ))}
           </div>
         </div>
-        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative rounded-[1.65rem] border border-white/12 bg-white/10 p-4 shadow-[0_44px_100px_rgba(0,0,0,.34)] backdrop-blur-2xl">
+        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative rounded-[1.65rem] border border-white/12 bg-white/10 p-4 shadow-[0_44px_100px_rgba(0,0,0,.34),inset_0_1px_0_rgba(255,255,255,.14)] backdrop-blur-2xl">
           <div className="absolute -inset-8 -z-10 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="rounded-[1.2rem] bg-[#f8fafc] p-5 text-[#101827]">
             <div className="flex items-center gap-3">
@@ -314,16 +382,29 @@ function Glocky() {
                 <p className="text-xs font-bold text-emerald-600">Online now</p>
               </div>
             </div>
-            <div className="mt-7 space-y-3">
-              <div className="w-fit max-w-[88%] rounded-2xl bg-slate-100 p-4 text-sm font-semibold leading-6">
-                Which platform is locked, and is revenue currently affected?
-              </div>
-              <div className="ml-auto w-fit max-w-[84%] rounded-2xl bg-[#101827] p-4 text-sm font-semibold leading-6 text-white">
-                Instagram. 842K followers. Brand campaign goes live tomorrow.
-              </div>
-              <div className="w-fit max-w-[90%] rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm font-semibold leading-6">
-                <span className="inline-block animate-[typing_5s_steps(64)_infinite] overflow-hidden whitespace-nowrap align-bottom">{typed}</span>
-              </div>
+            <div className="mt-7 max-h-80 space-y-3 overflow-y-auto pr-1">
+              {messages.map((message, index) => (
+                <div key={`${message.role}-${index}`} className={`w-fit max-w-[90%] rounded-2xl p-4 text-sm font-semibold leading-6 shadow-sm ${message.role === 'user' ? 'ml-auto bg-[#101827] text-white' : 'border border-cyan-200 bg-cyan-50'}`}>
+                  {message.text}
+                </div>
+              ))}
+              {status === 'thinking' && (
+                <div className="w-fit rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm font-black text-[#0f766e]">Glocky is reading the case...</div>
+              )}
+            </div>
+            <div className="mt-5 flex gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-inner">
+              <input
+                value={prompt}
+                onChange={(event) => setPrompt(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') askGlocky()
+                }}
+                className="min-w-0 flex-1 bg-transparent px-3 text-sm font-semibold outline-none"
+                placeholder="Ask Glocky about your recovery case"
+              />
+              <button onClick={askGlocky} disabled={!prompt.trim() || status === 'thinking'} className="grid size-11 place-items-center rounded-xl bg-[#101827] text-white shadow-lg shadow-slate-950/15 disabled:opacity-40" aria-label="Send message to Glocky">
+                <Send size={18} />
+              </button>
             </div>
           </div>
         </motion.div>
@@ -334,16 +415,26 @@ function Glocky() {
 
 function TrustedBy() {
   return (
-    <Section id="proof" eyebrow="Social proof" title="Trusted By Top Influencers" copy="High-value creator accounts need calm intake, clear recovery strategy, and privacy-first handling.">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {creators.map((creator) => (
-          <article key={creator.name} className="overflow-hidden rounded-[1.35rem] border border-white/80 bg-white/82 p-5 shadow-xl shadow-slate-950/6 backdrop-blur">
-            <CreatorAvatar name={creator.name} tone={creator.tone} />
-            <h3 className="mt-5 text-xl font-black">{creator.name}</h3>
-            <p className="text-sm font-bold text-slate-500">{creator.field}</p>
-            <p className="mt-5 rounded-2xl bg-slate-50 p-4 text-sm font-black text-slate-700">{creator.stat}</p>
-          </article>
-        ))}
+    <Section id="proof" eyebrow="Trusted platform" title="Built like a serious recovery company." copy="Recoveries.io presents high-value account recovery with the discipline clients expect from a premium security and service partner.">
+      <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
+        <div className="relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#101827] p-7 text-white shadow-[0_34px_90px_rgba(15,23,42,.22)]">
+          <div className="absolute right-8 top-8 h-40 w-40 rounded-full border border-cyan-200/20" />
+          <div className="absolute right-20 top-20 h-32 w-32 rounded-full border border-emerald-200/20" />
+          <p className="text-sm font-bold uppercase tracking-[.22em] text-cyan-200">Recovery operations</p>
+          <h3 className="mt-5 max-w-2xl text-4xl font-black tracking-tight">Premium intake, secure review, and clear next steps for accounts with real business value.</h3>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2">
+            {trustSignals.map((signal) => (
+              <div key={signal} className="rounded-2xl border border-white/10 bg-white/8 p-4 font-black shadow-[inset_0_1px_0_rgba(255,255,255,.10)]">
+                {signal}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/80 bg-white p-7 shadow-[0_30px_80px_rgba(15,23,42,.10)]">
+          <p className="text-sm font-bold uppercase tracking-[.22em] text-[#0f766e]">Client promise</p>
+          <p className="mt-5 text-3xl font-black tracking-tight">No gimmicks. No password requests. No public case exposure.</p>
+          <p className="mt-5 text-sm leading-6 text-slate-600">The platform is designed to convert serious visitors by showing exactly how Recoveries.io handles urgent account loss: qualify the issue, protect the client, and move the case into specialist review.</p>
+        </div>
       </div>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {[
@@ -351,7 +442,7 @@ function TrustedBy() {
           ['3.8 hr', 'median first specialist review window'],
           ['0', 'passwords requested during assessment'],
         ].map(([value, label]) => (
-          <div key={label} className="rounded-[1.25rem] border border-slate-200 bg-white p-6 shadow-sm">
+          <div key={label} className="rounded-[1.25rem] border border-slate-200 bg-white p-6 shadow-[0_22px_55px_rgba(15,23,42,.08)]">
             <p className="text-4xl font-black text-[#0f766e]">{value}</p>
             <p className="mt-2 text-sm font-bold text-slate-500">{label}</p>
           </div>
@@ -363,20 +454,91 @@ function TrustedBy() {
 
 function FeaturedIn() {
   return (
-    <section className="px-4 py-20">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-center font-bold uppercase tracking-[.24em] text-slate-500">Featured In</p>
-        <div className="mt-8 overflow-hidden rounded-[1.25rem] border border-slate-200 bg-white py-5 shadow-sm [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-          <motion.div animate={{ x: ['0%', '-50%'] }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }} className="flex min-w-max gap-4 px-4">
-            {[...editorials, ...editorials].map((name, index) => (
-              <div key={`${name}-${index}`} className="grid h-16 min-w-56 place-items-center rounded-2xl border border-slate-200 bg-slate-50 px-8 text-lg font-black tracking-[.18em] text-slate-400 grayscale">
-                {name}
+    <section className="px-4 py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[.82fr_1.18fr]">
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-[#101827] p-6 text-white shadow-[0_34px_90px_rgba(15,23,42,.24)] sm:p-8">
+          <div className="absolute -right-14 -top-14 size-40 rounded-full border border-cyan-200/25" />
+          <div className="absolute -bottom-16 left-10 size-44 rounded-full border border-emerald-200/20" />
+          <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-cyan-200">
+            <Newspaper size={22} />
+          </span>
+          <p className="mt-8 text-sm font-bold uppercase tracking-[.22em] text-cyan-200">Featured in</p>
+          <h2 className="mt-3 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Social media PR channels that serious brands recognize.</h2>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+            Recoveries.io now carries the visual weight of a platform ready for creator economy, social media, startup, and security press conversations.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {pressChannels.map(([name, description], index) => (
+            <motion.div
+              key={name}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.04 }}
+              viewport={{ once: true }}
+              className="group rounded-[1.15rem] border border-slate-200 bg-white p-5 shadow-[0_22px_55px_rgba(15,23,42,.08)] transition hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(15,23,42,.12)]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xl font-black tracking-tight text-[#101827]">{name}</p>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{description}</p>
+                </div>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-cyan-50 font-black text-[#0f766e] ring-1 ring-cyan-100">
+                  {index + 1}
+                </span>
               </div>
-            ))}
-          </motion.div>
+              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-full w-2/3 rounded-full bg-[linear-gradient(90deg,#0f766e,#06b6d4)] transition group-hover:w-full" />
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function Testimonials() {
+  return (
+    <Section eyebrow="Reviews" title="Client stories with urgency, privacy, and momentum." copy="Testimonials now give the homepage a warmer proof layer, with credible recovery situations and mobile-friendly cards that are easy to scan on iPhone.">
+      <div className="grid gap-4 lg:grid-cols-3">
+        {testimonials.map((testimonial, index) => (
+          <motion.article
+            key={testimonial.name}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.07 }}
+            viewport={{ once: true }}
+            className={`relative overflow-hidden rounded-[1.35rem] border border-white/80 bg-white p-6 shadow-[0_28px_70px_rgba(15,23,42,.10)] ${index === 0 ? 'lg:-mt-8' : index === 2 ? 'lg:mt-8' : ''}`}
+          >
+            <div className="absolute right-5 top-5 text-cyan-100">
+              <Quote size={46} />
+            </div>
+            <div className="flex gap-1 text-[#0f766e]" aria-label="Five star review">
+              {[0, 1, 2, 3, 4].map((star) => (
+                <Star key={star} size={16} fill="currentColor" />
+              ))}
+            </div>
+            <p className="mt-7 min-h-36 text-lg font-black leading-8 tracking-tight text-[#101827]">"{testimonial.quote}"</p>
+            <div className="mt-7 rounded-2xl bg-slate-50 p-4">
+              <div className="flex items-center gap-3">
+                <span className="grid size-12 place-items-center rounded-2xl bg-[#101827] text-sm font-black text-white shadow-lg shadow-slate-950/15">
+                  {testimonial.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                </span>
+                <div>
+                  <p className="font-black">{testimonial.name}</p>
+                  <p className="text-xs font-bold text-slate-500">{testimonial.role}</p>
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-black">
+                <span className="rounded-full bg-white px-3 py-2 text-[#0f766e] ring-1 ring-slate-200">{testimonial.platform}</span>
+                <span className="rounded-full bg-[#101827] px-3 py-2 text-white">{testimonial.metric}</span>
+              </div>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </Section>
   )
 }
 
@@ -482,24 +644,12 @@ function PlatformLogo({ name }: { name: string }) {
   )
 }
 
-function CreatorAvatar({ name, tone }: { name: string; tone: string }) {
-  const initials = name.split(' ').map((part) => part[0]).join('')
-  return (
-    <div className="relative h-44 overflow-hidden rounded-[1.15rem]" style={{ background: `linear-gradient(135deg, ${tone}, #101827)` }}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,.42),transparent_28%)]" />
-      <div className="absolute bottom-0 left-1/2 grid size-28 -translate-x-1/2 place-items-center rounded-t-full bg-white/24 text-3xl font-black text-white backdrop-blur">
-        {initials}
-      </div>
-    </div>
-  )
-}
-
 function AvatarStack() {
   return (
     <div className="flex -space-x-3">
-      {creators.map((creator) => (
-        <span key={creator.name} className="grid size-11 place-items-center rounded-full border-2 border-white text-xs font-black text-white shadow-lg" style={{ backgroundColor: creator.tone }}>
-          {creator.name[0]}
+      {avatarSignals.map((signal, index) => (
+        <span key={signal} className="grid size-11 place-items-center rounded-full border-2 border-white text-xs font-black text-white shadow-lg" style={{ backgroundColor: ['#101827', '#0f766e', '#0891b2', '#334155'][index] }}>
+          {signal}
         </span>
       ))}
     </div>
@@ -533,9 +683,11 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-2xl font-black">Recoveries.io</p>
-          <p className="mt-2 text-slate-500">Recover. Protect. Rebuild.</p>
+          <p className="mt-2 text-slate-500">Recover. Protect. Rebuild. Talk to Glocky on Telegram or Instagram.</p>
         </div>
         <div className="flex flex-wrap gap-5 text-sm font-bold text-slate-600">
+          <a href="https://t.me/glocky" target="_blank" rel="noreferrer">Telegram @glocky</a>
+          <a href="https://instagram.com/glockyx" target="_blank" rel="noreferrer">Instagram @glockyx</a>
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/cookies">Cookie Policy</a>
